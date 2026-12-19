@@ -20,6 +20,8 @@ jobs:
             SUBDIR=$(find project_src -maxdepth 2 \( -name "build.gradle.kts" -o -name "build.gradle" \) -exec dirname {} \; | head -n 1)
             cp -r "$SUBDIR"/* project_src/
           fi
+          find project_src/app/src/main/res -type f -name "*.xml" -exec sed -i 's/متحكم اتجاه الشاشة/فرض الوضع الأفقي/g' {} +
+          sed -i 's/متحكم اتجاه الشاشة/فرض الوضع الأفقي/g' project_src/app/src/main/AndroidManifest.xml
           mkdir -p project_src/app/src/main/res/values
           printf '<resources>\n    <color name="ic_launcher_background">#14121D</color>\n</resources>\n' > project_src/app/src/main/res/values/ic_launcher_background.xml
 
